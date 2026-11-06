@@ -1,10 +1,13 @@
 # QBit Redis
 
 Reusable Redis connections and bounded shared caches for QQQ applications.
-**Coordinated feature snapshot published; not a stable/GA release.** Track
-[QQQ #1295](https://github.com/QRun-IO/qqq/issues/1295) and [completed milestone and follow-ups](docs/TODO.md).
-See [published snapshot](docs/SNAPSHOT-RELEASE.md) for current normal-flow evidence,
-exact compatible versions and the explicitly deferred optional scenarios.
+Release train `0.1`: candidate `0.1.0-RC.1` is published to the Gitea Maven
+registry (`com.kingsrook.qbits:qbit-redis`, QQQ `4.1.0-RC.21`, Java 21); the
+stable `0.1.0` is cut from the same train. See [CHANGELOG.md](CHANGELOG.md) and
+[release operations](docs/RELEASES.md) for consumption, versioning and the
+maintainer path, and [follow-ups](docs/TODO.md) for the optional scenarios that
+no release declares supported. [SNAPSHOT-RELEASE.md](docs/SNAPSHOT-RELEASE.md)
+is the historical coordinated-snapshot record.
 
 ## Host integration
 
@@ -96,7 +99,7 @@ or proof that every application command/key is authorized. A writable stale
 primary can pass; topology fencing must remain an infrastructure guarantee.
 The host decides whether this check gates readiness. Do not enable the probe on
 an existing ACL until its dedicated prefix and write permission are configured.
-This option is currently an unpublished candidate.
+This option is off by default and first ships in 0.1.0.
 
 Other qbits consume only `com.kingsrook.qbits.redis.api`: `RedisAccess`,
 `RedisNamespace`, `RedisCache`, `RedisScript`, `RedisScriptExecutor`,
@@ -168,7 +171,7 @@ Java 21, Maven wrapper and Docker are required for the full current tests:
 .\mvnw.cmd test
 ```
 
-The current candidate uses the published QQQ `4.1.0-RC.21` and Jedis `7.2.0`. Tests use
+The 0.1 release train uses the published QQQ `4.1.0-RC.21` and Jedis `7.2.0`. Tests use
 real disposable Redis containers. They cover sharing, expiry, isolation, outages,
 registration, failed startup cleanup, credential-error redaction, lifecycle,
 authentication, bounded pool exhaustion and TLS. TLS tests generate temporary
