@@ -35,7 +35,7 @@
       <tag>HEAD</tag>
    </scm>
    <properties>
-      <revision>0.2.0-SNAPSHOT</revision>
+      <revision>0.2.0-RC.1</revision>
       <maven.compiler.release>21</maven.compiler.release>
       <!-- Published QQQ 4.1 core (Maven Central). Redis needs no API newer than this release: main and test sources compile against it. -->
       <qqq.version>4.1.0-RC.25</qqq.version>
