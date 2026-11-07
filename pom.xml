@@ -4,7 +4,7 @@
    <parent>
       <groupId>com.kingsrook</groupId>
       <artifactId>qbit-build-parent</artifactId>
-      <version>2.1.1</version>
+      <version>2.2.1</version>
    </parent>
    <groupId>com.kingsrook.qbits</groupId>
    <artifactId>qbit-redis</artifactId>
@@ -38,7 +38,7 @@
       <revision>0.2.0-SNAPSHOT</revision>
       <maven.compiler.release>21</maven.compiler.release>
       <!-- Published QQQ 4.1 core (Maven Central). Redis needs no API newer than this release: main and test sources compile against it. -->
-      <qqq.version>4.1.0-RC.21</qqq.version>
+      <qqq.version>4.1.0-RC.25</qqq.version>
       <jedis.version>7.2.0</jedis.version>
    </properties>
    <dependencyManagement>
