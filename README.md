@@ -1,6 +1,9 @@
 # QBit Redis
 
 Reusable Redis connections and bounded shared caches for QQQ applications.
+
+**Local candidate `0.3.0-RC.1`** requires Java 21, QQQ `4.3.0-RC.1` and QBit build parent and guardrails `3.0.0-RC.1`. Install these artifacts locally or use an isolated staging repository. The pinned Gitea Maven workflow runs with publication disabled.
+
 Release train `0.1`: candidate `0.1.0-RC.1` is published to the Gitea Maven
 registry (`com.kingsrook.qbits:qbit-redis`, QQQ `4.1.0-RC.21`, Java 21); the
 stable `0.1.0` is cut from the same train. See [CHANGELOG.md](CHANGELOG.md) and
@@ -177,3 +180,12 @@ registration, failed startup cleanup, credential-error redaction, lifecycle,
 authentication, bounded pool exhaustion and TLS. TLS tests generate temporary
 certificates using the JDK keytool and never use credentials from external services.
 See [DESIGN.md](docs/DESIGN.md) for required TLS, topology, load and release gates.
+
+## Build, install and use the QQQ 4.3 candidate
+
+Use Java 21. Make sure Maven can resolve QQQ 4.3.0-RC.1, qbit-build-parent 3.0.0-RC.1 and any required sibling QBits.
+Run `bash ./mvnw -B install` from the repository root to test and install the candidate locally.
+Add `com.kingsrook.qbits:qbit-redis:0.3.0-RC.1` to a test application. The entry point is `com.kingsrook.qbits.redis.RedisQBitProducer`.
+
+The release target is the Product tier of KofTwentyTwo standards 1.2.1. Certification is pending.
+See [contribution guidelines](CONTRIBUTING.md) and [security reporting and support](SECURITY.md).

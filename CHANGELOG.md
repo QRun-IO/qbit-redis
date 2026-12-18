@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.3.0-RC.1] - Local candidate
+
+Build with QQQ `4.3.0-RC.1` and QBit parent `3.0.0-RC.1`. Use shared Checkstyle 14 and architecture checks. Keep the parent license files in the JAR when filtering versioned resources.
+
 ## 0.1.0
 
 First published release of `com.kingsrook.qbits:qbit-redis`, built on the

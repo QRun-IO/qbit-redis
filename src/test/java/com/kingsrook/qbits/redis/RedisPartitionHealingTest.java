@@ -1,4 +1,9 @@
 /*
+ * Copyright (c) 2021-2025 Kingsrook, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * QQQ - Low-code Application Framework for Engineers.
  * Copyright (C) 2021-2025.  Kingsrook, LLC
  * 651 N Broad St Ste 205 # 6917 | Middletown DE 19709 | United States
@@ -29,7 +34,11 @@ import org.testcontainers.containers.Network;
 import redis.clients.jedis.DefaultJedisClientConfig;
 import redis.clients.jedis.HostAndPort;
 import redis.clients.jedis.exceptions.JedisDataException;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /*******************************************************************************
  ** Controlled fail-closed promotion: the old primary remains alive but fenced.
@@ -99,7 +108,7 @@ class RedisPartitionHealingTest
             assertEquals("PONG", oldPool.client().ping());
             assertThrows(JedisDataException.class, () -> oldPool.client().set("must-not-exist", "stale"));
             assertNull(oldPool.client().get("must-not-exist"));
-            System.out.println("LIVE_PRIMARY_FENCING_MS " + Duration.ofNanos(System.nanoTime() - partitionStarted).toMillis());
+            System.getLogger(RedisPartitionHealingTest.class.getName()).log(System.Logger.Level.INFO, "LIVE_PRIMARY_FENCING_MS " + Duration.ofNanos(System.nanoTime() - partitionStarted).toMillis());
 
             // Promotion is authorized only after the old primary's rejection above.
             assertEquals("OK", command(replica, "REPLICAOF", "NO", "ONE"));
