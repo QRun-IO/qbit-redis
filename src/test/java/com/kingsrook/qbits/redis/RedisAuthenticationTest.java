@@ -1,4 +1,9 @@
 /*
+ * Copyright (c) 2021-2025 Kingsrook, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * QQQ - Low-code Application Framework for Engineers.
  * Copyright (C) 2021-2025.  Kingsrook, LLC
  * 651 N Broad St Ste 205 # 6917 | Middletown DE 19709 | United States
@@ -21,9 +26,8 @@
 
 package com.kingsrook.qbits.redis;
 
-import com.kingsrook.qbits.redis.api.RedisCredentialsProvider;
-
 import java.time.Duration;
+import com.kingsrook.qbits.redis.api.RedisCredentialsProvider;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
 import com.kingsrook.qqq.backend.core.model.metadata.code.QCodeReference;
 import org.junit.jupiter.api.Test;
@@ -31,7 +35,13 @@ import org.testcontainers.containers.GenericContainer;
 import org.testcontainers.utility.DockerImageName;
 import redis.clients.jedis.DefaultRedisCredentials;
 import redis.clients.jedis.RedisCredentials;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /*******************************************************************************
  ** Real server authentication and bounded pool waits are prerequisites for presence.
@@ -54,7 +64,7 @@ class RedisAuthenticationTest
          RotatingCredentials.owner = instance;
          RotatingCredentials.password = TEST_PASSWORD;
          new RedisQBitProducer().withQBitConfig(new RedisQBitConfig().withConnection("realtime", new RedisConnectionConfig()
-            .withHost(redis.getHost()).withPort(redis.getMappedPort(6379)).withTls(false)
+            .withHost(FixtureEndpoint.host(redis)).withPort(FixtureEndpoint.port(redis)).withTls(false)
             .withCredentialsProvider(new QCodeReference(RotatingCredentials.class)))
             .withRealtime("realtime", "test", "rotation")).produce(instance);
          var runtime = new RedisRuntimeService();
@@ -136,7 +146,7 @@ class RedisAuthenticationTest
          RotatingCredentials.owner = instance;
          RotatingCredentials.password = TEST_PASSWORD;
          new RedisQBitProducer().withQBitConfig(new RedisQBitConfig().withConnection("cache", new RedisConnectionConfig()
-            .withHost(redis.getHost()).withPort(redis.getMappedPort(6379)).withTls(false)
+            .withHost(FixtureEndpoint.host(redis)).withPort(FixtureEndpoint.port(redis)).withTls(false)
             .withCredentialsProvider(new QCodeReference(RotatingCredentials.class)))).produce(instance);
          var runtime = new RedisRuntimeService();
          try
@@ -217,7 +227,7 @@ class RedisAuthenticationTest
          .withCommand("redis-server", "--requirepass", TEST_PASSWORD).withExposedPorts(6379))
       {
          redis.start();
-         var settings = new RedisConnectionConfig().withHost(redis.getHost()).withPort(redis.getMappedPort(6379))
+         var settings = new RedisConnectionConfig().withHost(FixtureEndpoint.host(redis)).withPort(FixtureEndpoint.port(redis))
             .withTls(false).withMaximumConnections(1).withMaximumWaitMillis(100).withSocketTimeoutMillis(250)
             .withCredentialsProvider(new QCodeReference(ValidCredentials.class));
          var instance = RedisRuntimeTest.hostInstance();
@@ -240,7 +250,7 @@ class RedisAuthenticationTest
             assertEquals(0, connection.metrics().active());
             long initialClients = clientCount(redis);
 
-            var bad = new RedisConnectionConfig().withHost(redis.getHost()).withPort(redis.getMappedPort(6379))
+            var bad = new RedisConnectionConfig().withHost(FixtureEndpoint.host(redis)).withPort(FixtureEndpoint.port(redis))
                .withTls(false).withCredentialsProvider(new QCodeReference(WrongCredentials.class));
             assertRejected(bad);
             assertEquals(initialClients, clientCount(redis));

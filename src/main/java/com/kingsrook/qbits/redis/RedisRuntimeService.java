@@ -1,4 +1,9 @@
 /*
+ * Copyright (c) 2021-2025 Kingsrook, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * QQQ - Low-code Application Framework for Engineers.
  * Copyright (C) 2021-2025.  Kingsrook, LLC
  * 651 N Broad St Ste 205 # 6917 | Middletown DE 19709 | United States
@@ -21,16 +26,14 @@
 
 package com.kingsrook.qbits.redis;
 
-import com.kingsrook.qbits.redis.api.RedisTlsProvider;
-
-import com.kingsrook.qbits.redis.api.RedisCredentialsProvider;
-
+import javax.net.ssl.SSLParameters;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.WeakHashMap;
-import javax.net.ssl.SSLParameters;
+import com.kingsrook.qbits.redis.api.RedisCredentialsProvider;
+import com.kingsrook.qbits.redis.api.RedisTlsProvider;
 import com.kingsrook.qqq.backend.core.actions.customizers.QCodeLoader;
 import com.kingsrook.qqq.backend.core.context.CapturedContext;
 import com.kingsrook.qqq.backend.core.context.QContext;

@@ -1,4 +1,9 @@
 /*
+ * Copyright (c) 2021-2025 Kingsrook, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * QQQ - Low-code Application Framework for Engineers.
  * Copyright (C) 2021-2025.  Kingsrook, LLC
  * 651 N Broad St Ste 205 # 6917 | Middletown DE 19709 | United States
@@ -177,6 +182,7 @@ public final class RedisRealtimeBus implements RealtimeBusInterface, AutoCloseab
                      }
                      catch(java.io.IOException ignored)
                      {
+                        // Shutdown already closed the connection while the subscriber was starting.
                      }
                      return;
                   }
@@ -337,6 +343,7 @@ public final class RedisRealtimeBus implements RealtimeBusInterface, AutoCloseab
          }
          catch(java.io.IOException ignored)
          {
+            // Continue shutdown and interrupt both workers even if disconnect fails.
          }
       }
       reader.interrupt();

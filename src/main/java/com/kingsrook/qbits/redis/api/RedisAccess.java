@@ -1,4 +1,9 @@
 /*
+ * Copyright (c) 2021-2025 Kingsrook, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * QQQ - Low-code Application Framework for Engineers.
  * Copyright (C) 2021-2025.  Kingsrook, LLC
  * 651 N Broad St Ste 205 # 6917 | Middletown DE 19709 | United States
@@ -21,9 +26,9 @@
 
 package com.kingsrook.qbits.redis.api;
 
-import com.kingsrook.qqq.backend.core.model.metadata.QInstance;
-import com.kingsrook.qbits.redis.RedisRuntimeService;
 import com.kingsrook.qbits.redis.RedisQBitConfig;
+import com.kingsrook.qbits.redis.RedisRuntimeService;
+import com.kingsrook.qqq.backend.core.model.metadata.QInstance;
 
 /*******************************************************************************
  ** Public access to application-owned Redis connections for collaborating qbits.
@@ -45,6 +50,9 @@ public final class RedisAccess
    {
       return (RedisRuntimeService.connection(instance, name).scripts());
    }
+
+
+
    /***************************************************************************
     ** Create a bounded cache using an already-started application connection.
     ***************************************************************************/
@@ -52,6 +60,9 @@ public final class RedisAccess
    {
       return (new RedisCache(RedisRuntimeService.connection(instance, name).client(), namespace, maximumValueBytes));
    }
+
+
+
    /***************************************************************************
     ** Inspect metadata before startup without opening a connection or pool.
     ***************************************************************************/
